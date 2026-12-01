@@ -11,7 +11,7 @@ This benchmark compares sports odds APIs on the dimensions that can be measured 
 3. **Free tier terms are vendor claims, not measurements.** Section 2 of the README quotes each vendor's own pricing page with URL and read date. Vendors change terms without notice; the read date bounds what we knew and when.
 4. **"Not found" means "not found at the probed URLs".** OpenAPI, llms.txt, and status page checks probe the candidate URLs listed in `data/vendors.json`. A vendor may publish these elsewhere. PRs adding the correct URL are merged and take effect on the next run.
 5. **Shallow HTML checks.** Status page history detection greps fetched HTML for keywords. JS-only status pages can under-report. A "no" is "not detected", never "proven absent".
-6. **Vendor selection.** The six vendors are the ones the maintainer knows to be commonly compared. Adding a vendor is a PR to `data/vendors.json` plus a row in `data/free_tier.json` with citations.
+6. **Vendor selection.** The benchmark includes the providers listed in `data/vendors.json`. Adding a vendor is a PR to `data/vendors.json` plus a row in `data/free_tier.json` with citations.
 
 ## Probes
 
@@ -24,6 +24,21 @@ All probes are stdlib-only Python, sequential, with a 15s timeout and an honest 
 | Transparency | `bench/probe_transparency.py` | Whether a public status page answers 200, and keyword-level detection of uptime and incident history on it |
 | Latency | `bench/probe_latency.py` | n=20 sequential GETs per vendor to its most public endpoint, 250ms apart, after one discarded warm-up. Median (p50), p90, p95, min, max, raw samples, and the set of HTTP statuses seen |
 | Free tier snapshot | `bench/run_all.py` | Copies `data/free_tier.json` (curated claims with citations) into the dated results directory so the claims are versioned with the run |
+
+## Compare the same workload
+
+Suppose an internal report needs one two-way moneyline from two named books for one basketball fixture every five minutes during a two-hour game. Sampling from minute 0 through minute 115 gives 24 checks. If one response contains both books, that is 24 requests before retries. Fetching each book separately gives 48. Decide whether the report also needs the final observation at minute 120.
+
+| Question | What to record in your own evaluation |
+| --- | --- |
+| Can the free plan serve the report? | Match the sport, fixture, book, market and pre-match or in-play window. Record any delay. A pre-match sample cannot establish in-play coverage. |
+| What does the allowance buy? | Record the requests, credits, returned objects or data points used by one accepted response. Apply the provider's daily, monthly and burst limits separately. |
+| Do the records match? | Check the event identifier, home and away teams, period, price format, source update time and your receipt time. Record missing fields and empty responses. |
+| Can the result be used as intended? | Ask about internal analysis, a private customer report, public display, retention and redistribution. Save the applicable plan or agreement for the exact use. |
+
+The weekly HTTP measurements describe one runner's experience. Use your own integration to check the required response and the account's actual usage. The free-plan table links to the vendor pages for each row.
+
+With no date argument, `python3 bench/generate_readme.py` combines the latest saved measurements with the current plan citations in `data/free_tier.json`. Passing a run date uses that run's saved plan snapshot as well.
 
 ## Reproducing
 

@@ -30,12 +30,17 @@ def yn(v):
 
 
 def main(date=None):
+    use_snapshot = date is not None
     date = date or latest_date()
     unauth = load(date, "unauth")
     docs = load(date, "docs")
     lat = load(date, "latency")
     trans = load(date, "transparency")
-    free = load(date, "free_tier")["vendors"]
+    if use_snapshot:
+        terms_file = f"results/{date}/free_tier.json"
+    else:
+        terms_file = "data/free_tier.json"
+    free = json.loads((ROOT / terms_file).read_text())["vendors"]
 
     L = []
     A = L.append
@@ -100,9 +105,9 @@ def main(date=None):
     # 2. Free tier terms
     A("## 2. Free tier terms (vendor claims, cited)")
     A("")
-    A("These are the vendors' own claims from their own public pages, quoted with source URL "
-      "and read date. They are **not** measurements. Snapshot: "
-      f"[`results/{date}/free_tier.json`](results/{date}/free_tier.json).")
+    A("Each provider describes its own plan. The citations give the date each page was read. "
+      f"[Free-plan source data]({terms_file}). "
+      "[Compare the same workload](METHODOLOGY.md#compare-the-same-workload).")
     A("")
     A("| Vendor | Free allowance | Card required | Free tier delay | Book count claim | Source |")
     A("|---|---|---|---|---|---|")
