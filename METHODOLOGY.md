@@ -40,6 +40,23 @@ The weekly HTTP measurements describe one runner's experience. Use your own inte
 
 With no date argument, `python3 bench/generate_readme.py` combines the latest saved measurements with the current plan citations in `data/free_tier.json`. Passing a run date uses that run's saved plan snapshot as well.
 
+## Work with the run history
+
+[Download the timing history as CSV](https://raw.githubusercontent.com/JacobiusMakes/odds-api-benchmarks/main/results/http-timing-history.csv). Each row records one provider and endpoint in a saved run. The repository is maintained by ParlayAPI's founder. Every provider uses the same column definitions.
+
+For example, filter `run_date` to `2026-11-30` and `provider_id` to `sharpapi`. The runner got 20 HTTP replies from 20 attempts. It observed both 401 and 429, so the number of 2xx replies is zero. The original run did not save the split between those two error statuses. The CSV leaves `status_counts` blank for that row. [Inspect the original run](results/2026-11-30/latency.json).
+
+| Column | How to use it |
+|---|---|
+| `run_at_utc`, `target_url`, `runner_platform` | Check the run time, endpoint and platform before comparing observations. |
+| `attempts`, `http_replies`, `probe_errors` | Every attempt produces either a timed HTTP reply or a probe error. The warm-up is excluded. |
+| `statuses_seen`, `status_counts` | The first field lists observed codes, separated by a vertical bar. The second is a JSON object with the count per code when known. New runs record each count. |
+| `http_2xx` | Count of replies with a status from 200 through 299. A blank means the saved statuses cannot establish the count. Inspect payload fields separately to assess coverage. |
+| `p50_seconds`, `p90_seconds`, `p95_seconds` | Elapsed request times across the replies that were timed, including refusals. A blank means the statistic is unavailable. |
+| `source_json` | Repository path to the original run, which records the target and any retained samples. |
+
+To reproduce the export from the saved JSON with Python, run `python3 bench/generate_results.py` from the repository root. It also refreshes the summary and badge from the latest saved run. No provider requests are needed.
+
 ## Reproducing
 
 ```bash
@@ -56,7 +73,7 @@ Individual probes run standalone: `python3 bench/probe_docs.py [results/dir]`.
 
 Each run also regenerates two publication artifacts via `bench/generate_results.py`:
 
-- `RESULTS.md`: the latest latency run as one table (provider, what was measured, statuses, p50, p95, success rate, sample size, run date), with the same caveats as the README. This is the file to link when quoting a number.
+- `RESULTS.md`: the latest latency run as one table (provider, what was measured, statuses, p50, p95, completed HTTP replies, attempt count and 2xx count), with the same caveats as the README. This is the file to link when quoting a number.
 - `badge-latency.json`: a [shields.io endpoint](https://shields.io/badges/endpoint-badge) payload carrying ParlayAPI's own p50 from the latest run. It is deliberately non-comparative: one vendor's number, no ranking. The comparison, and whether ParlayAPI was fastest (it has not been on keyless-200 targets; see TheRundown in the fairness notes), lives in the tables with their caveats.
 
 ## Fairness commitments

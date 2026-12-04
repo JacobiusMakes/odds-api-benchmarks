@@ -4,16 +4,16 @@
 
 Run date: **2026-11-30** (UTC, 2026-11-30T18:42:37.053518+00:00). Vantage point: `Linux-7.0.0-1018-aws-x86_64-with-glibc2.43` (a GitHub-hosted runner for scheduled runs). Raw samples: [`results/2026-11-30/latency.json`](results/2026-11-30/latency.json).
 
-**Caveats, do not skip:** Single vantage point. Includes TLS + full response for small payloads. 401 responses measure auth-rejection latency, not data latency. Not comparable to odds update frequency. Rows whose status is 401 are not comparable to rows serving real data with a 200.
+The clock includes the HTTP request and the probe's bounded body read. A 401 times an authentication refusal. A 429 times a rate-limit response. A 2xx records the HTTP status. Checking for a usable odds row or measuring quote age requires examining the data.
 
-| Provider | What was measured | Statuses seen | p50 | p95 | Success rate | Sample size | Run date |
-|---|---|---|---|---|---|---|---|
-| ParlayAPI | keyless API endpoint /live/api/sports | [200] | 312 ms | 1459 ms | 20/20 | 20 | 2026-11-30 |
-| The Odds API | API edge: /v4/sports (returns 401 without key; measures edge round trip only) | [401] | 30 ms | 47 ms | 20/20 | 20 | 2026-11-30 |
-| OddsPapi | API edge: /v4/sports (returns 401 without key; measures edge round trip only) | [401] | 123 ms | 138 ms | 20/20 | 20 | 2026-11-30 |
-| SharpAPI | API edge: /api/v1/odds (returns 401 without key; measures edge round trip only) | [401, 429] | 26 ms | 40 ms | 20/20 | 20 | 2026-11-30 |
-| SportsGameOdds | API edge: /v2/sports (returns 401 without key; measures edge round trip only) | [401] | 61 ms | 92 ms | 20/20 | 20 | 2026-11-30 |
-| TheRundown | keyless API endpoint /api/v2/sports | [200] | 26 ms | 53 ms | 20/20 | 20 | 2026-11-30 |
-| PinnFeed | API edge: /v1/sports (returns 401 without key; measures edge round trip only) | [401] | 324 ms | 340 ms | 20/20 | 20 | 2026-11-30 |
+| Provider | Target | HTTP statuses seen | HTTP replies / attempts | 2xx replies | p50 | p95 |
+|---|---|---|---|---|---|---|
+| ParlayAPI | keyless API endpoint /live/api/sports | [200] | 20/20 | 20 | 312 ms | 1459 ms |
+| The Odds API | API edge: /v4/sports (returns 401 without key; measures edge round trip only) | [401] | 20/20 | 0 | 30 ms | 47 ms |
+| OddsPapi | API edge: /v4/sports (returns 401 without key; measures edge round trip only) | [401] | 20/20 | 0 | 123 ms | 138 ms |
+| SharpAPI | API edge: /api/v1/odds (returns 401 without key; measures edge round trip only) | [401, 429] | 20/20 | 0 | 26 ms | 40 ms |
+| SportsGameOdds | API edge: /v2/sports (returns 401 without key; measures edge round trip only) | [401] | 20/20 | 0 | 61 ms | 92 ms |
+| TheRundown | keyless API endpoint /api/v2/sports | [200] | 20/20 | 20 | 26 ms | 53 ms |
+| PinnFeed | API edge: /v1/sports (returns 401 without key; measures edge round trip only) | [401] | 20/20 | 0 | 324 ms | 340 ms |
 
-A row's p50/p95 are the median and 95th percentile of total round-trip time over the sample; success rate is completed HTTP exchanges (any status) over attempts. History of all runs lives in [`results/`](results/).
+The timing percentiles include every timed HTTP reply. [Download the run history as CSV](https://raw.githubusercontent.com/JacobiusMakes/odds-api-benchmarks/main/results/http-timing-history.csv) to filter by provider, target, date and status. [How to read the columns](METHODOLOGY.md#work-with-the-run-history)

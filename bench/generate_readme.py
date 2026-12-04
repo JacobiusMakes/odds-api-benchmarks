@@ -46,9 +46,9 @@ def main(date=None):
     A = L.append
     A("# odds-api-benchmarks")
     A("")
-    A("[![ParlayAPI p50](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com"
+    A("[![ParlayAPI HTTP p50](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com"
       "%2FJacobiusMakes%2Fodds-api-benchmarks%2Fmain%2Fbadge-latency.json)](RESULTS.md) "
-      "badge = ParlayAPI's own p50 from the latest weekly run, single vantage point; "
+      "the badge shows ParlayAPI's median HTTP timing and observed statuses from one runner. See the "
       "full table with every vendor, caveats included, in [RESULTS.md](RESULTS.md).")
     A("")
     configured = load_vendors()
@@ -154,12 +154,16 @@ def main(date=None):
     # 5. Latency
     A("## 5. Public endpoint latency, one vantage point (probed live)")
     A("")
+    A("[Download the public HTTP timing history (CSV)](https://raw.githubusercontent.com/"
+      "JacobiusMakes/odds-api-benchmarks/main/results/http-timing-history.csv). Each row covers one "
+      "provider and target in a dated run. [Column guide and example](METHODOLOGY.md#work-with-the-run-history)")
+    A("")
     A(f"n={lat['n_per_target']} sequential GETs per target, median and p90 of total round-trip time. "
       f"Raw samples context in [`results/{date}/latency.json`](results/{date}/latency.json). "
-      "A p50/p95 summary table with success rates is regenerated into [RESULTS.md](RESULTS.md) "
+      "A p50/p95 summary with HTTP replies, attempts and 2xx counts is regenerated into [RESULTS.md](RESULTS.md) "
       "on every run, along with the badge data in `badge-latency.json`.")
     A("")
-    A("**Caveats, do not skip:** " + lat["caveats"])
+    A("Timings include HTTP refusals. The current probe reads up to 64 KiB on the ordinary response path and 2 KiB on HTTP errors. Each run records its own platform and endpoint.")
     A("")
     A("| Vendor | Target | Statuses seen | Median | p90 |")
     A("|---|---|---|---|---|")

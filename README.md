@@ -1,6 +1,6 @@
 # odds-api-benchmarks
 
-[![ParlayAPI p50](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJacobiusMakes%2Fodds-api-benchmarks%2Fmain%2Fbadge-latency.json)](RESULTS.md) badge = ParlayAPI's own p50 from the latest weekly run, single vantage point; full table with every vendor, caveats included, in [RESULTS.md](RESULTS.md).
+[![ParlayAPI HTTP p50](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJacobiusMakes%2Fodds-api-benchmarks%2Fmain%2Fbadge-latency.json)](RESULTS.md) the badge shows ParlayAPI's median HTTP timing and observed statuses from one runner. See the full table with every vendor, caveats included, in [RESULTS.md](RESULTS.md).
 
 Reproducible, no-key-required benchmarks of sports odds APIs: [ParlayAPI](https://parlay-api.com), [The Odds API](https://the-odds-api.com), [OddsPapi](https://oddspapi.io), [SharpAPI](https://sharpapi.io), [SportsGameOdds](https://sportsgameodds.com), [TheRundown](https://therundown.io), [PinnFeed](https://pinnfeed.io).
 
@@ -78,9 +78,11 @@ Raw outcomes in [`results/2026-11-30/transparency.json`](results/2026-11-30/tran
 
 ## 5. Public endpoint latency, one vantage point (probed live)
 
-n=20 sequential GETs per target, median and p90 of total round-trip time. Raw samples context in [`results/2026-11-30/latency.json`](results/2026-11-30/latency.json). A p50/p95 summary table with success rates is regenerated into [RESULTS.md](RESULTS.md) on every run, along with the badge data in `badge-latency.json`.
+[Download the public HTTP timing history (CSV)](https://raw.githubusercontent.com/JacobiusMakes/odds-api-benchmarks/main/results/http-timing-history.csv). Each row covers one provider and target in a dated run. [Column guide and example](METHODOLOGY.md#work-with-the-run-history)
 
-**Caveats, do not skip:** Single vantage point. Includes TLS + full response for small payloads. 401 responses measure auth-rejection latency, not data latency. Not comparable to odds update frequency.
+n=20 sequential GETs per target, median and p90 of total round-trip time. Raw samples context in [`results/2026-11-30/latency.json`](results/2026-11-30/latency.json). A p50/p95 summary with HTTP replies, attempts and 2xx counts is regenerated into [RESULTS.md](RESULTS.md) on every run, along with the badge data in `badge-latency.json`.
+
+Timings include HTTP refusals. The current probe reads up to 64 KiB on the ordinary response path and 2 KiB on HTTP errors. Each run records its own platform and endpoint.
 
 | Vendor | Target | Statuses seen | Median | p90 |
 |---|---|---|---|---|
