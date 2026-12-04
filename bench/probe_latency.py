@@ -13,6 +13,7 @@ data-serving latency. Numbers across vendors are not directly comparable and
 say nothing about odds update speed. They answer one narrow question: how
 fast does the public surface respond from this vantage point today.
 """
+from collections import Counter
 import datetime
 import platform
 import statistics
@@ -37,14 +38,14 @@ def main(out_dir):
             "note": "Run from one machine on one network. Re-run from your own location: python3 bench/probe_latency.py",
         },
         "n_per_target": N,
-        "caveats": "Single vantage point. Includes TLS + full response for small payloads. 401 responses measure auth-rejection latency, not data latency. Not comparable to odds update frequency.",
+        "caveats": "One runner times the HTTP request and its bounded body read. Timings include HTTP refusals. Quote age and update frequency require separate observations.",
         "vendors": {},
     }
     for vid, v in vendors.items():
         t = v["latency_target"]
         fetch(t["url"])  # warm-up, discarded
         samples = []
-        statuses = set()
+        status_counts = Counter()
         errors = 0
         for _ in range(N):
             r = fetch(t["url"])
@@ -52,7 +53,7 @@ def main(out_dir):
                 errors += 1
             else:
                 samples.append(r["elapsed_s"])
-                statuses.add(r["status"])
+                status_counts[r["status"]] += 1
             time.sleep(0.25)
         ordered = sorted(samples)
         entry = {
@@ -62,7 +63,8 @@ def main(out_dir):
             "n_attempted": N,
             "n_ok": len(samples),
             "errors": errors,
-            "response_statuses_seen": sorted(statuses),
+            "response_statuses_seen": sorted(status_counts),
+            "response_status_counts": dict(sorted(status_counts.items())),
             "median_s": round(statistics.median(samples), 4) if samples else None,
             "p90_s": round(ordered[max(0, int(len(samples) * 0.9) - 1)], 4) if samples else None,
             "p95_s": round(ordered[max(0, int(len(samples) * 0.95) - 1)], 4) if samples else None,
