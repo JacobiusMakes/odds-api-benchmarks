@@ -6,6 +6,8 @@ Run date: **2026-11-30** (UTC, 2026-11-30T18:42:37.053518+00:00). Vantage point:
 
 The clock includes the HTTP request and the probe's bounded body read. A 401 times an authentication refusal. A 429 times a rate-limit response. A 2xx records the HTTP status. Checking for a usable odds row or measuring quote age requires examining the data.
 
+How can a request finish in half a second while a price is 85 seconds old at review? [Trace a fictional quote from its source update to review](https://jacobiusmakes.github.io/parlayapi-notebooks/quote-freshness/#can-i-tell-whether-the-api-took-84-seconds). Without the source timestamp, the client can still measure how long its request took.
+
 | Provider | Target | HTTP statuses seen | HTTP replies / attempts | 2xx replies | p50 | p95 |
 |---|---|---|---|---|---|---|
 | ParlayAPI | keyless API endpoint /live/api/sports | [200] | 20/20 | 20 | 312 ms | 1459 ms |
