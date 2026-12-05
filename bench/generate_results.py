@@ -119,6 +119,12 @@ def main(date=None):
       "authentication refusal. A 429 times a rate-limit response. A 2xx records the HTTP status. "
       "Checking for a usable odds row or measuring quote age requires examining the data.")
     A("")
+    A("How can a request finish in half a second while a price is 85 seconds old at review? "
+      "[Trace a fictional quote from its source update to review]"
+      "(https://jacobiusmakes.github.io/parlayapi-notebooks/quote-freshness/"
+      "#can-i-tell-whether-the-api-took-84-seconds). "
+      "Without the source timestamp, the client can still measure how long its request took.")
+    A("")
     A("| Provider | Target | HTTP statuses seen | HTTP replies / attempts | 2xx replies | p50 | p95 |")
     A("|---|---|---|---|---|---|---|")
     for e in lat["vendors"].values():
