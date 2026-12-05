@@ -69,6 +69,18 @@ def main(date=None):
       "v1 measures only what is measurable without paid keys. It says nothing about paid-tier "
       "data quality, odds accuracy, or update speed.")
     A("")
+    A("## Explore the published dataset")
+    A("")
+    A("Two endpoints had a median response time of about 26 ms on November 30. "
+      "One returned HTTP 200 on all 20 requests. The other returned HTTP 401 and 429. "
+      "[Compare the responses by provider and date]"
+      "(https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/).")
+    A("")
+    A("The [fixed CSV edition]"
+      "(https://github.com/JacobiusMakes/odds-api-benchmarks/releases/tag/http-timing-history-2026-11-30) "
+      "covers 17 runs through November 30, 2026. "
+      "[Cite this edition](CITATION.cff) when using its 104 observations.")
+    A("")
     A("## Run it yourself")
     A("")
     A("```bash")

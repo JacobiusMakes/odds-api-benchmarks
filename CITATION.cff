@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+type: dataset
+message: "Use this citation for the fixed HTTP timing dataset through November 30, 2026. For a later run, cite its dated results separately."
+title: "Public HTTP timing history for seven sports data APIs, August to November 2026"
+authors:
+  - family-names: Galperin
+    given-names: Jacob
+version: "2026-11-30"
+date-released: "2026-12-04"
+url: "https://github.com/JacobiusMakes/odds-api-benchmarks/releases/tag/http-timing-history-2026-11-30"
+commit: "480b701907a6cb0de69b49ffff588c7c2a195705"
+license: MIT
+abstract: >-
+  This edition records 104 provider observations from 17 runs of unauthenticated
+  HTTP requests. Each observation identifies the endpoint, HTTP outcomes and
+  response-time measurements. The runner measured time to receive an HTTP reply,
+  including error replies. Evaluating the age of an odds quote requires separate
+  price observations. ParlayAPI's founder maintains the benchmark.
