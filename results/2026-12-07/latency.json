@@ -1,0 +1,302 @@
+{
+  "probe": "public_endpoint_latency",
+  "run_at_utc": "2026-12-07T18:46:22.374788+00:00",
+  "vantage_point": {
+    "description": "single vantage point, see caveats",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "note": "Run from one machine on one network. Re-run from your own location: python3 bench/probe_latency.py"
+  },
+  "n_per_target": 20,
+  "caveats": "One runner times the HTTP request and its bounded body read. Timings include HTTP refusals. Quote age and update frequency require separate observations.",
+  "vendors": {
+    "parlayapi": {
+      "name": "ParlayAPI",
+      "target": "keyless API endpoint /live/api/sports",
+      "url": "https://parlay-api.com/live/api/sports",
+      "n_attempted": 20,
+      "n_ok": 20,
+      "errors": 0,
+      "response_statuses_seen": [
+        200
+      ],
+      "response_status_counts": {
+        "200": 20
+      },
+      "median_s": 0.3802,
+      "p90_s": 1.0683,
+      "p95_s": 1.1308,
+      "min_s": 0.2973,
+      "max_s": 1.1574,
+      "samples_s": [
+        1.0683,
+        0.3899,
+        1.1308,
+        0.4029,
+        0.3756,
+        0.3459,
+        1.0072,
+        0.9584,
+        0.3598,
+        0.2973,
+        0.3535,
+        1.0523,
+        0.3804,
+        0.3801,
+        0.3347,
+        1.1574,
+        0.4468,
+        0.3482,
+        0.3608,
+        0.3339
+      ]
+    },
+    "the_odds_api": {
+      "name": "The Odds API",
+      "target": "API edge: /v4/sports (returns 401 without key; measures edge round trip only)",
+      "url": "https://api.the-odds-api.com/v4/sports",
+      "n_attempted": 20,
+      "n_ok": 20,
+      "errors": 0,
+      "response_statuses_seen": [
+        401
+      ],
+      "response_status_counts": {
+        "401": 20
+      },
+      "median_s": 0.0624,
+      "p90_s": 0.0922,
+      "p95_s": 0.1094,
+      "min_s": 0.0515,
+      "max_s": 0.111,
+      "samples_s": [
+        0.1094,
+        0.0614,
+        0.0611,
+        0.0922,
+        0.0515,
+        0.0643,
+        0.0622,
+        0.0567,
+        0.0661,
+        0.062,
+        0.0526,
+        0.0661,
+        0.0641,
+        0.0814,
+        0.056,
+        0.0595,
+        0.0625,
+        0.111,
+        0.0626,
+        0.0525
+      ]
+    },
+    "oddspapi": {
+      "name": "OddsPapi",
+      "target": "API edge: /v4/sports (returns 401 without key; measures edge round trip only)",
+      "url": "https://api.oddspapi.io/v4/sports",
+      "n_attempted": 20,
+      "n_ok": 20,
+      "errors": 0,
+      "response_statuses_seen": [
+        401
+      ],
+      "response_status_counts": {
+        "401": 20
+      },
+      "median_s": 0.1799,
+      "p90_s": 0.2016,
+      "p95_s": 0.2019,
+      "min_s": 0.157,
+      "max_s": 0.2109,
+      "samples_s": [
+        0.2016,
+        0.1674,
+        0.1771,
+        0.2109,
+        0.1941,
+        0.1786,
+        0.1843,
+        0.1644,
+        0.1956,
+        0.1595,
+        0.1866,
+        0.1928,
+        0.1763,
+        0.1708,
+        0.1621,
+        0.1813,
+        0.161,
+        0.2019,
+        0.2015,
+        0.157
+      ]
+    },
+    "sharpapi": {
+      "name": "SharpAPI",
+      "target": "API edge: /api/v1/odds (returns 401 without key; measures edge round trip only)",
+      "url": "https://api.sharpapi.io/api/v1/odds",
+      "n_attempted": 20,
+      "n_ok": 20,
+      "errors": 0,
+      "response_statuses_seen": [
+        401,
+        429
+      ],
+      "response_status_counts": {
+        "401": 6,
+        "429": 14
+      },
+      "median_s": 0.0774,
+      "p90_s": 0.1894,
+      "p95_s": 0.1941,
+      "min_s": 0.0617,
+      "max_s": 0.196,
+      "samples_s": [
+        0.0996,
+        0.0785,
+        0.077,
+        0.1894,
+        0.1941,
+        0.0831,
+        0.0759,
+        0.1744,
+        0.0885,
+        0.0731,
+        0.0683,
+        0.0617,
+        0.0987,
+        0.196,
+        0.069,
+        0.0764,
+        0.0626,
+        0.0769,
+        0.0711,
+        0.0778
+      ]
+    },
+    "sportsgameodds": {
+      "name": "SportsGameOdds",
+      "target": "API edge: /v2/sports (returns 401 without key; measures edge round trip only)",
+      "url": "https://api.sportsgameodds.com/v2/sports",
+      "n_attempted": 20,
+      "n_ok": 20,
+      "errors": 0,
+      "response_statuses_seen": [
+        401
+      ],
+      "response_status_counts": {
+        "401": 20
+      },
+      "median_s": 0.1402,
+      "p90_s": 0.1842,
+      "p95_s": 0.2028,
+      "min_s": 0.11,
+      "max_s": 0.4749,
+      "samples_s": [
+        0.1177,
+        0.1557,
+        0.1229,
+        0.1237,
+        0.1527,
+        0.122,
+        0.1579,
+        0.1505,
+        0.1401,
+        0.1112,
+        0.1105,
+        0.1403,
+        0.1587,
+        0.1275,
+        0.11,
+        0.2028,
+        0.1842,
+        0.4749,
+        0.1405,
+        0.1389
+      ]
+    },
+    "therundown": {
+      "name": "TheRundown",
+      "target": "keyless API endpoint /api/v2/sports",
+      "url": "https://therundown.io/api/v2/sports",
+      "n_attempted": 20,
+      "n_ok": 20,
+      "errors": 0,
+      "response_statuses_seen": [
+        200
+      ],
+      "response_status_counts": {
+        "200": 20
+      },
+      "median_s": 0.1078,
+      "p90_s": 0.1446,
+      "p95_s": 0.1566,
+      "min_s": 0.0676,
+      "max_s": 0.1922,
+      "samples_s": [
+        0.0954,
+        0.1566,
+        0.1224,
+        0.1922,
+        0.1083,
+        0.0917,
+        0.0709,
+        0.076,
+        0.1244,
+        0.1188,
+        0.1073,
+        0.0676,
+        0.0871,
+        0.1252,
+        0.088,
+        0.1137,
+        0.1157,
+        0.1015,
+        0.0787,
+        0.1446
+      ]
+    },
+    "pinnfeed": {
+      "name": "PinnFeed",
+      "target": "API edge: /v1/sports (returns 401 without key; measures edge round trip only)",
+      "url": "https://pinnfeed.io/v1/sports",
+      "n_attempted": 20,
+      "n_ok": 20,
+      "errors": 0,
+      "response_statuses_seen": [
+        401
+      ],
+      "response_status_counts": {
+        "401": 20
+      },
+      "median_s": 0.4054,
+      "p90_s": 0.4883,
+      "p95_s": 0.5251,
+      "min_s": 0.3759,
+      "max_s": 0.5733,
+      "samples_s": [
+        0.3895,
+        0.4645,
+        0.4642,
+        0.3915,
+        0.4065,
+        0.3759,
+        0.4539,
+        0.3994,
+        0.4059,
+        0.4883,
+        0.3988,
+        0.3778,
+        0.3876,
+        0.3814,
+        0.3811,
+        0.5251,
+        0.405,
+        0.412,
+        0.4397,
+        0.5733
+      ]
+    }
+  }
+}
