@@ -10,6 +10,8 @@ Latest run: **2026-12-07**, committed under [`results/2026-12-07/`](results/2026
 
 ## Explore the published dataset
 
+[Compare the two latest runs in your browser](https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/#compare-the-two-most-recent-runs) or [download the rolling CSV](results/http-timing-history.csv). Check the endpoint, HTTP status and runner platform beside each timing.
+
 Two endpoints had a median response time of about 26 ms on November 30. One returned HTTP 200 on all 20 requests. The other returned HTTP 401 and 429. [Compare the responses by provider and date](https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/).
 
 The [fixed CSV edition](https://github.com/JacobiusMakes/odds-api-benchmarks/releases/tag/http-timing-history-2026-11-30) covers 17 runs through November 30, 2026. [Cite this edition](CITATION.cff) when using its 104 observations.

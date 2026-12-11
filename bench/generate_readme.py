@@ -71,6 +71,11 @@ def main(date=None):
     A("")
     A("## Explore the published dataset")
     A("")
+    A("[Compare the two latest runs in your browser]"
+      "(https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/#compare-the-two-most-recent-runs) "
+      "or [download the rolling CSV](results/http-timing-history.csv). "
+      "Check the endpoint, HTTP status and runner platform beside each timing.")
+    A("")
     A("Two endpoints had a median response time of about 26 ms on November 30. "
       "One returned HTTP 200 on all 20 requests. The other returned HTTP 401 and 429. "
       "[Compare the responses by provider and date]"
