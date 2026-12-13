@@ -86,6 +86,8 @@ def main(date=None):
       "covers 17 runs through November 30, 2026. "
       "[Cite this edition](CITATION.cff) when using its 104 observations.")
     A("")
+    A("HTTP timing tells you how fast a server replied. Did both feeds quote the same spread? [Compare NBA odds from The Odds API and ParlayAPI](https://jacobiusmakes.github.io/parlayapi-collections/same-line/) using two local response files. The fictional example shows why a five-point win can split two quotes at 1.91.")
+    A("")
     A("## Run it yourself")
     A("")
     A("```bash")
