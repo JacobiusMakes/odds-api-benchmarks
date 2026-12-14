@@ -8,6 +8,12 @@ Reproducible, no-key-required benchmarks of sports odds APIs: [ParlayAPI](https:
 
 Latest run: **2026-12-07**, committed under [`results/2026-12-07/`](results/2026-12-07/). A GitHub Action re-runs the probes weekly (Monday 06:00 UTC). See [METHODOLOGY.md](METHODOLOGY.md) for scope and limitations, which are significant: v1 measures only what is measurable without paid keys. It says nothing about paid-tier data quality, odds accuracy, or update speed.
 
+## Can I get NBA odds without an API key?
+
+Yes. [ParlayAPI's public NBA preview](https://parlay-api.com/v1/try/basketball_nba/odds) returns up to five events, with a limit of 60 requests per hour per IP. The [December 14, 2026 observation](data/nba-preview-2026-12-14.json) contained 80 two-team moneyline pairs across five games and 16 source IDs. 66 pairs had market timestamps within 60 seconds of receipt. This is one sample of our own API. It does not measure delivery delay, confirm that prices were actionable or rank vendors.
+
+Run `python3 bench/nba_preview.py` for a new count. [Read the rules](METHODOLOGY.md#nba-preview) or [see the access comparison](https://jacobiusmakes.github.io/parlayapi-collections/nba-odds-api/).
+
 ## Explore the published dataset
 
 [Compare the two latest runs in your browser](https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/#compare-the-two-most-recent-runs) or [download the rolling CSV](results/http-timing-history.csv). Check the endpoint, HTTP status and runner platform beside each timing.

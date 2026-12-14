@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import ROOT
 import probe_unauth
+import nba_preview
 import probe_docs
 import probe_latency
 import probe_transparency
@@ -30,6 +31,13 @@ def main():
 
     print("== unauthenticated surface ==")
     probe_unauth.main(out_dir)
+    # Keep the preview separate from the cross-vendor access and latency tables.
+    # Explicit backdated runs cannot create a live observation for an earlier day.
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    if date == today:
+        preview = nba_preview.check()
+        (out_dir / "nba_preview.json").write_text(
+            json.dumps(preview, indent=2) + "\n", encoding="utf-8")
     print("== docs quality signals ==")
     probe_docs.main(out_dir)
     print("== transparency ==")
