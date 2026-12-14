@@ -69,6 +69,22 @@ def main(date=None):
       "v1 measures only what is measurable without paid keys. It says nothing about paid-tier "
       "data quality, odds accuracy, or update speed.")
     A("")
+    A("## Can I get NBA odds without an API key?")
+    A("")
+    A("Yes. [ParlayAPI's public NBA preview](https://parlay-api.com/v1/try/basketball_nba/odds) "
+      "returns up to five events, with a limit of 60 requests per hour per IP. "
+      "The [December 14, 2026 observation](data/nba-preview-2026-12-14.json) contained 80 two-team "
+      "moneyline pairs across five games and 16 source IDs. 66 pairs had market timestamps within "
+      "60 seconds of receipt. This is one sample of our own API. It does not measure delivery "
+      "delay, confirm that prices were actionable or rank vendors.")
+    A("")
+    A("Run `python3 bench/nba_preview.py` for a new count. [Read the rules](METHODOLOGY.md#nba-preview) "
+      "or [see the access comparison](https://jacobiusmakes.github.io/parlayapi-collections/nba-odds-api/).")
+    A("")
+    if (ROOT / "results" / date / "nba_preview.json").is_file():
+        A(f"[Preview check for this run](results/{date}/nba_preview.json). "
+          "A null sample means the request failed or the response could not be verified.")
+        A("")
     A("## Explore the published dataset")
     A("")
     A("[Compare the two latest runs in your browser]"

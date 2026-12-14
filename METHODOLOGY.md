@@ -82,3 +82,13 @@ Each run also regenerates two publication artifacts via `bench/generate_results.
 - The README includes a maintained section naming what each competitor does better, generated from `data/fairness_notes.md`.
 - Comparative claims about competitors come only from their own pages, cited with URL and read date, or from probe output committed to this repo.
 - PRs from competitors are welcome and will be merged if honest, including PRs that make ParlayAPI look worse.
+
+## NBA preview
+
+This separate check asks whether a developer can retrieve two prices per source for an NBA game without a key. ParlayAPI maintains it. No other provider enters this test or receives a score from it.
+
+Run `python3 bench/nba_preview.py` with Python 3.9 or later. A single GET reads [the public response](https://parlay-api.com/v1/try/basketball_nba/odds). [Preview limits](https://parlay-api.com/try) apply. The weekly job also saves an aggregate in its dated folder. A failed or invalid response has a null sample. A valid empty event list has a count of zero.
+
+Count each source key once per returned event. Exclude repeated keys in that event. Require one h2h market and two outcomes named for the home and away teams, each with an integer American price of absolute value at least 100. Require a valid UTC market last_update ending in Z no later than the end of the body read. Count how many of those pairs fall within 60, 120 and 300 seconds of that local receipt time, including each boundary. Use a synchronized system clock. Neither the bookmaker clock nor request duration replaces market time.
+
+The [dated observation](data/nba-preview-2026-12-14.json) and future output contain counts in response order. They omit raw prices and credentials. Source IDs can include different types of venue. A pair measures response structure. It cannot establish that prices were simultaneously available, that terms match or that any source was tradable. This public sample can change between requests.

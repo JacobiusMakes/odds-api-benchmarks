@@ -1,0 +1,58 @@
+{
+  "endpoint": "https://parlay-api.com/v1/try/basketball_nba/odds",
+  "status": 200,
+  "sample": {
+    "events": 5,
+    "source_keys_with_pairs": 16,
+    "totals": {
+      "source_rows": 80,
+      "pairs": 80,
+      "within_60s": 66,
+      "within_120s": 71,
+      "within_300s": 77
+    },
+    "games": [
+      {
+        "game": 1,
+        "source_rows": 16,
+        "pairs": 16,
+        "within_60s": 13,
+        "within_120s": 14,
+        "within_300s": 15
+      },
+      {
+        "game": 2,
+        "source_rows": 16,
+        "pairs": 16,
+        "within_60s": 13,
+        "within_120s": 15,
+        "within_300s": 16
+      },
+      {
+        "game": 3,
+        "source_rows": 16,
+        "pairs": 16,
+        "within_60s": 14,
+        "within_120s": 14,
+        "within_300s": 16
+      },
+      {
+        "game": 4,
+        "source_rows": 16,
+        "pairs": 16,
+        "within_60s": 13,
+        "within_120s": 14,
+        "within_300s": 15
+      },
+      {
+        "game": 5,
+        "source_rows": 16,
+        "pairs": 16,
+        "within_60s": 13,
+        "within_120s": 14,
+        "within_300s": 15
+      }
+    ]
+  },
+  "observed_utc": "2026-12-14T21:00:32.748171Z"
+}
