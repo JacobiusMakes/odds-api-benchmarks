@@ -1,0 +1,79 @@
+{
+  "description": "Free tier terms as stated on each vendor's OWN public pages. Every cell carries the source URL and the date it was read. These are vendor claims, not measurements. If a vendor changes terms, open a PR or an issue with the new source URL.",
+  "vendors": {
+    "parlayapi": {
+      "free_allowance": "1,000 credits per month. Cost depends on the route and requested scope.",
+      "card_required": "No",
+      "free_tier_delay": "The pricing page gives no uniform free-tier quote delay. Historical lookback is up to 48 hours where rows exist.",
+      "book_count_claim": "About 30 sources across the catalogue, including sportsbooks, exchanges and fantasy apps. Coverage varies by fixture and market.",
+      "notes": "The pricing page limits paid self-serve use to internal projects. Check the stated terms for your intended display or distribution.",
+      "sources": [
+        {"url": "https://parlay-api.com/pricing", "read_date": "2026-12-01"},
+        {"url": "https://parlay-api.com/", "read_date": "2026-12-01"}
+      ]
+    },
+    "the_odds_api": {
+      "free_allowance": "500 credits per month on Starter.",
+      "card_required": "Unspecified on the cited page",
+      "free_tier_delay": "Unspecified on the cited page. Historical odds start on paid plans.",
+      "book_count_claim": "100+ bookmakers across the service. Starter includes most bookmakers.",
+      "notes": "A request can consume multiple credits. Check the requested regions and markets before comparing a monthly workload.",
+      "sources": [
+        {"url": "https://the-odds-api.com/", "read_date": "2026-12-01"},
+        {"url": "https://the-odds-api.com/liveapi/guides/v4/", "read_date": "2026-12-01"}
+      ]
+    },
+    "oddspapi": {
+      "free_allowance": "250 requests per month on Free. Includes pre-game REST and historical data.",
+      "card_required": "No",
+      "free_tier_delay": "The pricing page gives no fixed free-tier delay.",
+      "book_count_claim": "The Free plan lists unrestricted sport and bookmaker selection. The homepage advertises 300+ bookmakers across the service.",
+      "notes": "Check the required bookmaker and market for a representative event. Live odds and player props appear under the custom plan.",
+      "sources": [
+        {"url": "https://oddspapi.io/us/pricing", "read_date": "2026-12-01"},
+        {"url": "https://oddspapi.io/us", "read_date": "2026-12-01"},
+        {"url": "https://oddspapi.io/blog/free-odds-api-350-bookmakers/", "read_date": "2026-12-01"}
+      ]
+    },
+    "sharpapi": {
+      "free_allowance": "12 requests per minute on Free.",
+      "card_required": "No for Free. Paid trials require a card.",
+      "free_tier_delay": "60 seconds. The provider describes Free as suitable for pre-match evaluation.",
+      "book_count_claim": "Free includes DraftKings and FanDuel. Paid plans list 5, 15 or 25 sportsbooks.",
+      "notes": "The pricing page lists an optional paid streaming add-on. Check its price for the particular tier.",
+      "sources": [
+        {"url": "https://sharpapi.io/pricing", "read_date": "2026-12-01"}
+      ]
+    },
+    "sportsgameodds": {
+      "free_allowance": "2,500 objects per month and 10 requests per minute on Amateur.",
+      "card_required": "Unspecified on the cited page",
+      "free_tier_delay": "10-minute update interval on Amateur.",
+      "book_count_claim": "9 bookmakers and 8 leagues on Amateur. Pro lists 82 bookmakers.",
+      "notes": "Record the objects returned in a representative call and compare monthly volume and request frequency separately.",
+      "sources": [
+        {"url": "https://sportsgameodds.com/pricing", "read_date": "2026-12-01"}
+      ]
+    },
+    "therundown": {
+      "free_allowance": "20,000 data points per day, up to 200,000 per month. Rate limit of 1 request per second.",
+      "card_required": "No",
+      "free_tier_delay": "5 minutes on Free. The plan covers pre-match odds.",
+      "book_count_claim": "Free includes DraftKings, FanDuel and BetMGM.",
+      "notes": "The vendor distinguishes internal use on Free and Starter from attributed commercial display on Pro and above. Review its terms for redistribution.",
+      "sources": [
+        {"url": "https://therundown.io/pricing/api", "read_date": "2026-12-01"}
+      ]
+    },
+    "pinnfeed": {
+      "free_allowance": "1,000 REST requests per day on Free with two selected sports and main markets.",
+      "card_required": "No for Free. Paid trials require a card.",
+      "free_tier_delay": "30 seconds on Free REST snapshots.",
+      "book_count_claim": "Pinnacle.",
+      "notes": "The Builder plan includes prematch and live WebSocket. Read the monthly, quarterly or annual rate that matches the intended commitment.",
+      "sources": [
+        {"url": "https://pinnfeed.io/pricing", "read_date": "2026-12-01"}
+      ]
+    }
+  }
+}

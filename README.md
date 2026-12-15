@@ -6,13 +6,15 @@ Reproducible, no-key-required benchmarks of sports odds APIs: [ParlayAPI](https:
 
 > **Disclosure:** this repo is maintained by ParlayAPI's founder. That is exactly why every number here is produced by a script you can run yourself, from this repo alone, with no API keys and no accounts. If a cell is wrong, the probe or the citation is wrong, and a PR fixes it. **PRs from competitors are welcome and will be merged if honest.**
 
-Latest run: **2026-12-07**, committed under [`results/2026-12-07/`](results/2026-12-07/). A GitHub Action re-runs the probes weekly (Monday 06:00 UTC). See [METHODOLOGY.md](METHODOLOGY.md) for scope and limitations, which are significant: v1 measures only what is measurable without paid keys. It says nothing about paid-tier data quality, odds accuracy, or update speed.
+Latest run: **2026-12-15**, committed under [`results/2026-12-15/`](results/2026-12-15/). A GitHub Action re-runs the probes weekly (Monday 06:00 UTC). See [METHODOLOGY.md](METHODOLOGY.md) for scope and limitations, which are significant: v1 measures only what is measurable without paid keys. It says nothing about paid-tier data quality, odds accuracy, or update speed.
 
 ## Can I get NBA odds without an API key?
 
 Yes. [ParlayAPI's public NBA preview](https://parlay-api.com/v1/try/basketball_nba/odds) returns up to five events, with a limit of 60 requests per hour per IP. The [December 14, 2026 observation](data/nba-preview-2026-12-14.json) contained 80 two-team moneyline pairs across five games and 16 source IDs. 66 pairs had market timestamps within 60 seconds of receipt. This is one sample of our own API. It does not measure delivery delay, confirm that prices were actionable or rank vendors.
 
 Run `python3 bench/nba_preview.py` for a new count. [Read the rules](METHODOLOGY.md#nba-preview) or [see the access comparison](https://jacobiusmakes.github.io/parlayapi-collections/nba-odds-api/).
+
+[Preview check for this run](results/2026-12-15/nba_preview.json). A null sample means the request failed or the response could not be verified.
 
 ## Explore the published dataset
 
@@ -36,7 +38,7 @@ That reruns every probe from your machine and regenerates this README from your 
 
 ## 1. Try-before-signup surface (probed live)
 
-Single GET to each vendor's documented endpoints with **no API key**. Raw outcomes in [`results/2026-12-07/unauth.json`](results/2026-12-07/unauth.json).
+Single GET to each vendor's documented endpoints with **no API key**. Raw outcomes in [`results/2026-12-15/unauth.json`](results/2026-12-15/unauth.json).
 
 | Vendor | Keyless endpoints found | Probe outcomes |
 |---|---|---|
@@ -52,7 +54,7 @@ Probe targets and the docs page documenting each are listed in [`data/vendors.js
 
 ## 2. Free tier terms (vendor claims, cited)
 
-Each provider describes its own plan. The citations give the date each page was read. [Free-plan source data](results/2026-12-07/free_tier.json). [Compare the same workload](METHODOLOGY.md#compare-the-same-workload).
+Each provider describes its own plan. The citations give the date each page was read. [Free-plan source data](results/2026-12-15/free_tier.json). [Compare the same workload](METHODOLOGY.md#compare-the-same-workload).
 
 | Vendor | Free allowance | Card required | Free tier delay | Book count claim | Source |
 |---|---|---|---|---|---|
@@ -66,7 +68,7 @@ Each provider describes its own plan. The citations give the date each page was 
 
 ## 3. Docs quality signals (probed live)
 
-Raw outcomes in [`results/2026-12-07/docs.json`](results/2026-12-07/docs.json). "no" means not found at the candidate URLs in `data/vendors.json`; PR the correct URL if one exists elsewhere.
+Raw outcomes in [`results/2026-12-15/docs.json`](results/2026-12-15/docs.json). "no" means not found at the candidate URLs in `data/vendors.json`; PR the correct URL if one exists elsewhere.
 
 | Vendor | Machine-readable OpenAPI spec | llms.txt |
 |---|---|---|
@@ -80,7 +82,7 @@ Raw outcomes in [`results/2026-12-07/docs.json`](results/2026-12-07/docs.json). 
 
 ## 4. Transparency (probed live)
 
-Raw outcomes in [`results/2026-12-07/transparency.json`](results/2026-12-07/transparency.json). History columns are shallow keyword checks against the fetched HTML; JS-rendered status pages can under-report, so treat a "no" here as "not detected", not "absent".
+Raw outcomes in [`results/2026-12-15/transparency.json`](results/2026-12-15/transparency.json). History columns are shallow keyword checks against the fetched HTML; JS-rendered status pages can under-report, so treat a "no" here as "not detected", not "absent".
 
 | Vendor | Public status page | Uptime history detected | Incident/update history detected |
 |---|---|---|---|
@@ -96,19 +98,19 @@ Raw outcomes in [`results/2026-12-07/transparency.json`](results/2026-12-07/tran
 
 [Download the public HTTP timing history (CSV)](https://raw.githubusercontent.com/JacobiusMakes/odds-api-benchmarks/main/results/http-timing-history.csv). Each row covers one provider and target in a dated run. [Column guide and example](METHODOLOGY.md#work-with-the-run-history)
 
-n=20 sequential GETs per target, median and p90 of total round-trip time. Raw samples context in [`results/2026-12-07/latency.json`](results/2026-12-07/latency.json). A p50/p95 summary with HTTP replies, attempts and 2xx counts is regenerated into [RESULTS.md](RESULTS.md) on every run, along with the badge data in `badge-latency.json`.
+n=20 sequential GETs per target, median and p90 of total round-trip time. Raw samples context in [`results/2026-12-15/latency.json`](results/2026-12-15/latency.json). A p50/p95 summary with HTTP replies, attempts and 2xx counts is regenerated into [RESULTS.md](RESULTS.md) on every run, along with the badge data in `badge-latency.json`.
 
 Timings include HTTP refusals. The current probe reads up to 64 KiB on the ordinary response path and 2 KiB on HTTP errors. Each run records its own platform and endpoint.
 
 | Vendor | Target | Statuses seen | Median | p90 |
 |---|---|---|---|---|
-| ParlayAPI | keyless API endpoint /live/api/sports | [200] | 380 ms | 1068 ms |
-| The Odds API | API edge: /v4/sports (returns 401 without key; measures edge round trip only) | [401] | 62 ms | 92 ms |
-| OddsPapi | API edge: /v4/sports (returns 401 without key; measures edge round trip only) | [401] | 180 ms | 202 ms |
-| SharpAPI | API edge: /api/v1/odds (returns 401 without key; measures edge round trip only) | [401, 429] | 77 ms | 189 ms |
-| SportsGameOdds | API edge: /v2/sports (returns 401 without key; measures edge round trip only) | [401] | 140 ms | 184 ms |
-| TheRundown | keyless API endpoint /api/v2/sports | [200] | 108 ms | 145 ms |
-| PinnFeed | API edge: /v1/sports (returns 401 without key; measures edge round trip only) | [401] | 405 ms | 488 ms |
+| ParlayAPI | keyless API endpoint /live/api/sports | [200] | 274 ms | 1448 ms |
+| The Odds API | API edge: /v4/sports (returns 401 without key; measures edge round trip only) | [401] | 113 ms | 140 ms |
+| OddsPapi | API edge: /v4/sports (returns 401 without key; measures edge round trip only) | [401] | 213 ms | 232 ms |
+| SharpAPI | API edge: /api/v1/odds (returns 401 without key; measures edge round trip only) | [401, 429] | 207 ms | 219 ms |
+| SportsGameOdds | API edge: /v2/sports (returns 401 without key; measures edge round trip only) | [401] | 119 ms | 134 ms |
+| TheRundown | keyless API endpoint /api/v2/sports | [200] | 129 ms | 179 ms |
+| PinnFeed | API edge: /v1/sports (returns 401 without key; measures edge round trip only) | [401] | 547 ms | 571 ms |
 
 ## Fairness notes: what each vendor does well
 
