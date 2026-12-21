@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "label": "ParlayAPI HTTP p50",
-  "message": "274 ms (HTTP 200)",
+  "message": "251 ms (HTTP 200)",
   "color": "blue",
   "cacheSeconds": 3600
 }
