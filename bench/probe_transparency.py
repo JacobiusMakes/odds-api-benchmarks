@@ -25,6 +25,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import load_vendors, fetch, write_result, ROOT
 
 
+def history_flags(body):
+    """(uptime, incident) keyword flags. A sentence that says the page does not
+    measure uptime is removed first, so a disclaimer is not counted as history."""
+    body = re.sub(r"(does not|doesn't) (measure|show|report|track) uptime", "", body.lower())
+    return (bool(re.search(r"uptime", body)),
+            bool(re.search(r"incident|status update history|outage", body)))
+
+
 def main(out_dir):
     vendors = load_vendors()
     out = {
@@ -44,9 +52,7 @@ def main(out_dir):
             checked.append({"url": url, "status": r["status"], "error": r["error"]})
             if ok and found is None:
                 found = url
-                body = (r["body_head"] or "").lower()
-                uptime_visible = bool(re.search(r"uptime", body))
-                incident_visible = bool(re.search(r"incident|status update history|outage", body))
+                uptime_visible, incident_visible = history_flags(r["body_head"] or "")
         out["vendors"][vid] = {
             "name": v["name"],
             "status_page": {"found": found, "candidates_checked": checked},

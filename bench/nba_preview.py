@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from http.client import HTTPSConnection, HTTPException
 import json
 import re
+import sys
 
 HOST = 'parlay-api.com'
 SPORT = 'basketball_nba'
@@ -117,7 +118,24 @@ def check():
     return result
 
 
+def explain(record):
+    """One plain sentence when there is nothing to count, else None."""
+    if record['status'] == 429:
+        return ('The public preview allows 60 requests per hour per IP and this address has '
+                'used them. Try again within an hour.')
+    if record['status'] is None:
+        return 'No reply from ' + HOST + '. Check the network connection and try again.'
+    if record['sample'] is None:
+        return 'The reply could not be verified (HTTP ' + str(record['status']) + '), so nothing was counted.'
+    if record['sample']['events'] == 0:
+        return 'The preview lists no NBA games right now (off season, or none scheduled). This is not an error.'
+    return None
+
+
 if __name__ == '__main__':
     record = check()
     print(json.dumps(record, indent=2))
+    note = explain(record)
+    if note:
+        print(note, file=sys.stderr)
     raise SystemExit(1 if record['sample'] is None else 0)
