@@ -12,7 +12,7 @@ Latest run: **2026-12-21**, committed under [`results/2026-12-21/`](results/2026
 
 Yes. [ParlayAPI's public NBA preview](https://parlay-api.com/v1/try/basketball_nba/odds) returns up to five events, with a limit of 60 requests per hour per IP. The [December 14, 2026 observation](data/nba-preview-2026-12-14.json) contained 80 two-team moneyline pairs across five games and 16 source IDs. 66 pairs had market timestamps within 60 seconds of receipt. This is one sample of our own API. It does not measure delivery delay, confirm that prices were actionable or rank vendors.
 
-Run `python3 bench/nba_preview.py` for a new count. [Read the rules](METHODOLOGY.md#nba-preview) or [see the access comparison](https://jacobiusmakes.github.io/parlayapi-collections/nba-odds-api/).
+For a new count, clone this repository ([Run it yourself](#run-it-yourself)) and run `python3 bench/nba_preview.py`: one request, no key. [Read the rules](METHODOLOGY.md#nba-preview) or [see the access comparison](https://jacobiusmakes.github.io/parlayapi-collections/nba-odds-api/).
 
 [Preview check for this run](results/2026-12-21/nba_preview.json). A null sample means the request failed or the response could not be verified.
 

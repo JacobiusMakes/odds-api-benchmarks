@@ -79,7 +79,7 @@ def main(date=None):
       "60 seconds of receipt. This is one sample of our own API. It does not measure delivery "
       "delay, confirm that prices were actionable or rank vendors.")
     A("")
-    A("Run `python3 bench/nba_preview.py` for a new count. [Read the rules](METHODOLOGY.md#nba-preview) "
+    A("For a new count, clone this repository ([Run it yourself](#run-it-yourself)) and run `python3 bench/nba_preview.py`: one request, no key. [Read the rules](METHODOLOGY.md#nba-preview) "
       "or [see the access comparison](https://jacobiusmakes.github.io/parlayapi-collections/nba-odds-api/).")
     A("")
     if (ROOT / "results" / date / "nba_preview.json").is_file():
