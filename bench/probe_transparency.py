@@ -28,7 +28,10 @@ from common import load_vendors, fetch, write_result, ROOT
 def history_flags(body):
     """(uptime, incident) keyword flags. A sentence that says the page does not
     measure uptime is removed first, so a disclaimer is not counted as history."""
-    body = re.sub(r"(does not|doesn't) (measure|show|report|track) uptime", "", body.lower())
+    gap = r"(?:\s|&nbsp;|<[^>]*>)+"  # spaces, line breaks and tags
+    disclaimer = (rf"(?:does{gap}not|doesn(?:'|\u2019|&#39;|&#x27;|&rsquo;)t){gap}"
+                  rf"(?:currently{gap})?(?:measure|show|report|track){gap}uptime")
+    body = re.sub(disclaimer, "", body.lower())
     return (bool(re.search(r"uptime", body)),
             bool(re.search(r"incident|status update history|outage", body)))
 

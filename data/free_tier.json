@@ -31,8 +31,7 @@
       "notes": "Check the required bookmaker and market for a representative event. Live odds and player props appear under the custom plan.",
       "sources": [
         {"url": "https://oddspapi.io/us/pricing", "read_date": "2026-12-01"},
-        {"url": "https://oddspapi.io/us", "read_date": "2026-12-01"},
-        {"url": "https://oddspapi.io/blog/free-odds-api-350-bookmakers/", "read_date": "2026-12-01"}
+        {"url": "https://oddspapi.io/us", "read_date": "2026-12-01"}
       ]
     },
     "sharpapi": {
