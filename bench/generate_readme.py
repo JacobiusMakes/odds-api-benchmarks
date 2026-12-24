@@ -64,7 +64,8 @@ def main(date=None):
       "wrong, and a PR fixes it. **PRs from competitors are welcome and will be merged if honest.**")
     A("")
     A(f"Latest run: **{date}**, committed under [`results/{date}/`](results/{date}/). "
-      "A GitHub Action re-runs the probes weekly (Monday 06:00 UTC). "
+      "A GitHub Action re-runs the probes weekly. It is scheduled for Monday 06:00 UTC, "
+      "and GitHub often starts it hours later. "
       "See [METHODOLOGY.md](METHODOLOGY.md) for scope and limitations, which are significant: "
       "v1 measures only what is measurable without paid keys. It says nothing about paid-tier "
       "data quality, odds accuracy, or update speed.")
@@ -112,7 +113,11 @@ def main(date=None):
     A("python3 bench/run_all.py   # stdlib only; uv run bench/run_all.py also works")
     A("```")
     A("")
-    A("That reruns every probe from your machine and regenerates this README from your results.")
+    A("That reruns every probe from your machine and regenerates this README from your results. "
+      "It needs Python 3.9 or later and takes about two minutes. It rewrites tracked files, "
+      "so use `git status` to see what changed.")
+    A("")
+    A("Run the offline tests with `python3 -m unittest discover bench`.")
     A("")
 
     # 1. Unauthenticated surface
