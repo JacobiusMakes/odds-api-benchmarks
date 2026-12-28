@@ -86,6 +86,10 @@ def main(date=None):
         A(f"[Preview check for this run](results/{date}/nba_preview.json). "
           "A null sample means the request failed or the response could not be verified.")
         A("")
+    A("[How many games had ten sources within a minute?](nba-coverage.md) "
+      "Replay three saved NBA previews, change the cutoff and estimate the cost of collecting your own sample. "
+      "[Português](nba-coverage.md#português) · [Français](nba-coverage.md#français)")
+    A("")
     A("## Explore the published dataset")
     A("")
     A("[Compare the two latest runs in your browser]"
