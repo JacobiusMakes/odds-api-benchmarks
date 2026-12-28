@@ -16,6 +16,8 @@ For a new count, clone this repository ([Run it yourself](#run-it-yourself)) and
 
 [Preview check for this run](results/2026-12-28/nba_preview.json). A null sample means the request failed or the response could not be verified.
 
+[How many games had ten sources within a minute?](nba-coverage.md) Replay three saved NBA previews, change the cutoff and estimate the cost of collecting your own sample. [Português](nba-coverage.md#português) · [Français](nba-coverage.md#français)
+
 ## Explore the published dataset
 
 [Compare the two latest runs in your browser](https://jacobiusmakes.github.io/awesome-sports-betting-data/sports-api-timing-history/#compare-the-two-most-recent-runs) or [download the rolling CSV](results/http-timing-history.csv). Check the endpoint, HTTP status and runner platform beside each timing.
